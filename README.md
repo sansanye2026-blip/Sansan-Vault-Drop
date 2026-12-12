@@ -2,13 +2,25 @@
   <img src="docs/images/01-hero-showcase.png" alt="Sansan Vault Drop 的审美积累图库。点选《神奈川冲浪里》后，右侧显示预览、分类和来源。" width="100%">
 </div>
 
-# Sansan Vault Drop
+# Sansan Vault Drop · 内测版
 
 **给摄影、设计和 AI 创作准备的本地参考图库。** 把图片拖进菜单栏或托盘面板，按服装、姿态、光影和配色整理。需要分析时，选中原图，直接向自己接入的 AI 提问。
 
 *A local reference library for macOS and Windows. Collect visual ideas, extract colors, split contact sheets, and ask your own AI about an image.*
 
-**0.4.0 公开预览版**　·　[快速上手](docs/START.md)　·　[宣传图与介绍](docs/PROMO.md)　·　[示例作品来源](docs/CREDITS.md)
+## 下载内测版
+
+**0.4.0-beta.1**　·　[发布说明](https://github.com/sansanye2026-blip/Sansan-Vault-Drop/releases/tag/v0.4.0-beta.1)　·　[快速上手](docs/START.md)　·　[反馈问题](https://github.com/sansanye2026-blip/Sansan-Vault-Drop/issues)
+
+| 电脑 | 安装包 | 安装方法 |
+| --- | --- | --- |
+| Mac · Apple M 系列 | [下载 Apple Silicon 版](https://github.com/sansanye2026-blip/Sansan-Vault-Drop/releases/download/v0.4.0-beta.1/Sansan-Vault-Drop-0.4.0-beta.1-macOS-Apple-Silicon.dmg) | 打开 DMG，将 Sansan Vault Public 拖入「应用程序」 |
+| Mac · Intel | [下载 Intel 版](https://github.com/sansanye2026-blip/Sansan-Vault-Drop/releases/download/v0.4.0-beta.1/Sansan-Vault-Drop-0.4.0-beta.1-macOS-Intel.dmg) | 打开 DMG，将 Sansan Vault Public 拖入「应用程序」 |
+| Windows 10 / 11 · x64 | [下载 Windows 安装程序](https://github.com/sansanye2026-blip/Sansan-Vault-Drop/releases/download/v0.4.0-beta.1/Sansan-Vault-Drop-0.4.0-beta.1-Windows-x64-Setup.exe) | 运行 Setup，按中文向导安装 |
+
+[完整源码 ZIP](https://github.com/sansanye2026-blip/Sansan-Vault-Drop/releases/download/v0.4.0-beta.1/Sansan-Vault-Drop-0.4.0-beta.1-Source.zip)　·　[从源码构建](docs/BUILD.md)　·　[SHA-256 校验文件](https://github.com/sansanye2026-blip/Sansan-Vault-Drop/releases/download/v0.4.0-beta.1/SHA256SUMS.txt)
+
+> **内测提醒**　建议先导入示例素材。升级前请备份图库。Mac 版仅做了本地签名，未经 Apple 公证。Windows 版尚未签名，已完成解包校验，尚未在 Windows 真机运行。系统可能提示无法验证开发者。
 
 ## 收藏一张图，记住你看中了什么
 
@@ -41,7 +53,13 @@
 
 **数据与费用**　图库保存在你选择的文件夹。使用云端分析时，会向所选服务发送本次所需的图像预览、提问和相关上下文。模型额度由对应服务提供。基础整理、单图识别和对话免费使用，批量 AI 分类与新图自动整理属于 Pro 功能，可主动试用 7 天，到期不自动扣款。
 
-**预览版说明**　Mac 版尚未完成 Apple 开发者公证。Windows x64 安装包已解包校验，尚未完成 Windows 真机验证和发行签名。本仓库提供产品介绍与使用资料，应用源码未公开。
+## 参与内测
+
+遇到问题时，请在 [Issues](https://github.com/sansanye2026-blip/Sansan-Vault-Drop/issues) 附上系统版本、芯片型号、软件版本和复现步骤。截图请先遮住私人素材、账号、API Key 和授权信息。
+
+仓库提供桌面应用、浏览器辅助、测试与打包脚本。软件版权归 SansanYe 所有。示例作品的授权见[作品来源](docs/CREDITS.md)。
+
+[宣传图与介绍](docs/PROMO.md)　·　[构建指南](docs/BUILD.md)
 
 ---
 

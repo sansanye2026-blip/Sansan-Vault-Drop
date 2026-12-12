@@ -1,0 +1,25 @@
+name: Desktop verification
+on: [workflow_dispatch]
+jobs:
+  verify:
+    strategy:
+      matrix:
+        os: [windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm ci
+      - run: npm test
+      - run: npm run package
+      - name: Run packaged Windows app
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $exe = Get-ChildItem dist -Filter 'Sansan Vault.exe' -Recurse | Select-Object -First 1
+          node scripts/desktop-smoke.mjs $exe.FullName
+      - name: Run packaged Mac app
+        if: runner.os == 'macOS'
+        run: node scripts/desktop-smoke.mjs "$(find dist -path '*/Contents/MacOS/Sansan Vault Public' -print -quit)"

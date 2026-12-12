@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' vault-media: data:; media-src vault-media:; font-src 'self'; connect-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Sansan Vault Drop · 内测版</title>
+  <link rel="stylesheet" href="ui.css">
+  <link rel="stylesheet" href="gallery.css">
+  <link rel="stylesheet" href="flows.css">
+  <link rel="stylesheet" href="browser-assist.css">
+</head>
+<body>
+  <div class="window-grip" aria-hidden="true"></div>
+  <div id="root"></div>
+  <dialog id="modal" aria-labelledby="dialog-title"></dialog>
+  <div class="notice-stack"><div id="progress" aria-live="polite"></div><div id="notice" role="status"></div></div>
+  <script src="workspace.js"></script>
+  <script src="gallery.js"></script>
+  <script src="flows.js"></script>
+  <script src="browser-assist.js"></script>
+  <script src="media-tools.js"></script>
+  <script src="ui.js"></script>
+</body>
+</html>

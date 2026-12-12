@@ -1,0 +1,138 @@
+[
+  {
+    "collection": "portrait",
+    "file": "portrait-1.jpg",
+    "title": "露台上的两姐妹",
+    "category": "服装",
+    "tags": [
+      "人物关系",
+      "红色与蓝色"
+    ],
+    "note": "比较帽饰与衣装的色块，观察两个人物如何与背景分开。",
+    "artist": "Pierre-Auguste Renoir",
+    "originalTitle": "Two Sisters (On the Terrace)",
+    "year": "1881",
+    "source": "https://www.artic.edu/artworks/14655",
+    "imageURL": "https://www.artic.edu/iiif/2/3a608f55-d76e-fa96-d0b1-0789fbc48f1e/full/843,/0/default.jpg",
+    "isPublicDomain": true
+  },
+  {
+    "collection": "portrait",
+    "file": "portrait-2.jpg",
+    "title": "斯温顿夫人肖像",
+    "category": "姿态",
+    "tags": [
+      "全身肖像",
+      "正装"
+    ],
+    "note": "观察站姿、手势与长裙轮廓在竖构图中的呼应。",
+    "artist": "John Singer Sargent",
+    "originalTitle": "Mrs. George Swinton (Elizabeth Ebsworth)",
+    "year": "1897",
+    "source": "https://www.artic.edu/artworks/4749",
+    "imageURL": "https://www.artic.edu/iiif/2/074c1b1b-fe92-01ce-9e62-cc99369142dd/full/843,/0/default.jpg",
+    "isPublicDomain": true
+  },
+  {
+    "collection": "portrait",
+    "file": "portrait-3.jpg",
+    "title": "自画像",
+    "category": "人物光影",
+    "tags": [
+      "半身肖像",
+      "笔触"
+    ],
+    "note": "观察脸颊与额头的用色，以及背景短笔触如何衬托轮廓。",
+    "artist": "Vincent van Gogh",
+    "originalTitle": "Self-Portrait",
+    "year": "1887",
+    "source": "https://www.artic.edu/artworks/80607",
+    "imageURL": "https://www.artic.edu/iiif/2/47c5bcb8-62ef-e5d7-55e7-f5121f409a30/full/843,/0/default.jpg",
+    "isPublicDomain": true
+  },
+  {
+    "collection": "portrait",
+    "file": "portrait-4.jpg",
+    "title": "朱莉娅·杰克逊",
+    "category": "人物光影",
+    "tags": [
+      "人像摄影",
+      "侧光"
+    ],
+    "note": "观察明暗交界、眼神和留白在摄影肖像中的作用。",
+    "artist": "Julia Margaret Cameron",
+    "originalTitle": "Julia Jackson",
+    "year": "1867",
+    "source": "https://www.artic.edu/artworks/29230",
+    "imageURL": "https://www.artic.edu/iiif/2/7582416c-67cd-3682-bf97-5f9883bdd972/full/843,/0/default.jpg",
+    "isPublicDomain": true
+  },
+  {
+    "collection": "aesthetic",
+    "file": "aesthetic-1.jpg",
+    "title": "神奈川冲浪里",
+    "category": "光影构图",
+    "tags": [
+      "木版画",
+      "曲线构图"
+    ],
+    "note": "比较浪峰、船只与远山在画面中的尺度。",
+    "artist": "Katsushika Hokusai",
+    "originalTitle": "Under the Wave off Kanagawa (Kanagawa oki nami ura), also known as The Great Wave, from the series \"Thirty-Six Views of Mount Fuji (Fugaku sanjūrokkei)\"",
+    "year": "1830/33",
+    "source": "https://www.artic.edu/artworks/24645",
+    "imageURL": "https://www.artic.edu/iiif/2/b3974542-b9b4-7568-fc4b-966738f61d78/full/843,/0/default.jpg",
+    "isPublicDomain": true
+  },
+  {
+    "collection": "aesthetic",
+    "file": "aesthetic-2.jpg",
+    "title": "苹果篮",
+    "category": "配色",
+    "tags": [
+      "静物",
+      "色块"
+    ],
+    "note": "观察苹果、桌布和桌面在冷暖与明度上的关系。",
+    "artist": "Paul Cezanne",
+    "originalTitle": "The Basket of Apples",
+    "year": "c. 1893",
+    "source": "https://www.artic.edu/artworks/111436",
+    "imageURL": "https://www.artic.edu/iiif/2/52ac8996-3460-cf71-cb42-5c4d0aa29b74/full/843,/0/default.jpg",
+    "isPublicDomain": true
+  },
+  {
+    "collection": "aesthetic",
+    "file": "aesthetic-3.jpg",
+    "title": "威尼斯，达里奥宫",
+    "category": "场景氛围",
+    "tags": [
+      "建筑",
+      "倒影"
+    ],
+    "note": "比较建筑和倒影的边缘，观察水面如何延伸画面的色彩。",
+    "artist": "Claude Monet",
+    "originalTitle": "Venice, Palazzo Dario",
+    "year": "1908",
+    "source": "https://www.artic.edu/artworks/14630",
+    "imageURL": "https://www.artic.edu/iiif/2/64c38f6d-f0d5-b553-a27e-3552550f351a/full/843,/0/default.jpg",
+    "isPublicDomain": true
+  },
+  {
+    "collection": "aesthetic",
+    "file": "aesthetic-4.jpg",
+    "title": "巴黎街道，雨天",
+    "category": "光影构图",
+    "tags": [
+      "街景",
+      "透视"
+    ],
+    "note": "沿街道消失点观察人物与建筑在前、中、远景的关系。",
+    "artist": "Gustave Caillebotte",
+    "originalTitle": "Paris Street; Rainy Day",
+    "year": "1877",
+    "source": "https://www.artic.edu/artworks/20684",
+    "imageURL": "https://www.artic.edu/iiif/2/f8fd76e9-c396-5678-36ed-6a348c904d27/full/843,/0/default.jpg",
+    "isPublicDomain": true
+  }
+]

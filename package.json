@@ -1,0 +1,19 @@
+{
+  "name": "sansan-vault-public",
+  "productName": "Sansan Vault",
+  "version": "0.4.0",
+  "releaseChannel": "beta.1",
+  "private": true,
+  "description": "本地优先的视觉素材与 AI 整理工作台",
+  "author": "SansanYe",
+  "main": "app/main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test test/*.test.cjs",
+    "package": "node scripts/package.mjs"
+  },
+  "devDependencies": {
+    "@electron/packager": "20.3.1",
+    "electron": "45.5.0"
+  }
+}

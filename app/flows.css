@@ -1,0 +1,213 @@
+/* The native Drop workspace uses a silver tint over neutral translucent controls. */
+.flow-welcome,.flow-chat,.flow-providers,.flow-profile-form,.flow-image-picker,.flow-history-list,dialog:has(.flow-profile-form) {
+  --f-ink:#ececed; --f-soft:#ccd9e3; --f-muted:#aaaeb2; --f-faint:#999b9f;
+  --f-line:rgba(255,255,255,.10); --f-rim:rgba(255,255,255,.22); --f-focus:#ccd9e3;
+  --f-panel:#18191b; --f-mat:#101011; --f-control:rgba(255,255,255,.075);
+  color:var(--f-ink); font:13px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  font-variant-numeric:tabular-nums;
+}
+.flow-icon {flex:none; display:inline-block; width:17px; height:17px; vertical-align:middle;}
+:is(.flow-welcome,.flow-chat,.flow-providers,.flow-profile-form,.flow-image-picker,.flow-history-list) button {
+  display:inline-flex; align-items:center; justify-content:center; gap:6px; min-height:27px; padding:4px 10px;
+  color:var(--f-soft); font-size:12px; line-height:1.4; font-weight:570; background:var(--f-control); border:1px solid transparent; border-radius:7px;
+}
+:is(.flow-welcome,.flow-chat,.flow-providers,.flow-profile-form,.flow-image-picker,.flow-history-list) button:hover:not(:disabled) {background:rgba(255,255,255,.13);}
+:is(.flow-welcome,.flow-chat,.flow-providers,.flow-profile-form) button.primary {color:#1c252c; background:var(--f-soft);}
+:is(.flow-welcome,.flow-chat,.flow-providers,.flow-profile-form) button.primary:hover:not(:disabled) {background:#deebf3;}
+:is(.flow-welcome,.flow-chat,.flow-providers,.flow-profile-form) button:disabled {opacity:.43; cursor:default;}
+:is(.flow-welcome,.flow-chat,.flow-providers,.flow-profile-form) button.quiet {background:transparent;}
+:is(.flow-welcome,.flow-chat,.flow-providers,.flow-profile-form,.flow-image-picker,.flow-history-list) :is(button,input,textarea,select,[tabindex]):focus-visible {outline:2px solid var(--f-focus); outline-offset:2px;}
+:is(.flow-providers,.flow-profile-form,.flow-image-picker,.flow-chat) :is(input,select,textarea) {color:var(--f-ink); background:#242528; border:1px solid var(--f-line); border-radius:7px; font:inherit;}
+:is(.flow-providers,.flow-profile-form,.flow-chat) option {color:var(--f-ink); background:#232427;}
+.flow-welcome {min-height:100dvh; display:grid; place-items:center; padding:26px; background:linear-gradient(135deg,#0b0b0b,#15171b); overflow:auto;}
+.flow-setup-window {width:min(515px,100%); padding:24px; border-radius:16px; background:rgba(255,255,255,.031); border:1px solid var(--f-line);}
+.flow-setup-top {display:flex; align-items:center; gap:10px; margin-bottom:24px;}
+.flow-drop-mark {display:grid; place-items:center; width:38px; height:38px; flex:none; background:var(--f-control); border-radius:9px;}
+.flow-drop-mark::before {content:''; width:23px; height:23px; background:var(--f-soft); mask:url('media/drop-folder-template.png') center / contain no-repeat;}
+.flow-setup-top div {display:grid; gap:1px;}
+.flow-setup-top b {color:var(--f-ink); font-size:15px; font-weight:650;}
+.flow-setup-top small,.flow-stage {color:var(--f-muted); font-size:11px;}
+.flow-stage {margin:0 0 3px;}
+.flow-setup-body h1 {letter-spacing:normal; font-size:23px; font-weight:650; line-height:1.3; margin:0;}
+.flow-setup-body > p:not(.flow-stage) {color:var(--f-muted); margin:5px 0 18px;}
+.flow-setup-footer {display:flex; justify-content:flex-end; align-items:center; gap:10px; margin-top:16px;}
+.flow-setup-footer button {min-height:30px; padding-inline:15px;}
+.flow-choices {display:grid; gap:4px;}
+.flow-choices .flow-choice {display:grid; width:100%; grid-template-columns:22px minmax(0,1fr) 17px; gap:10px; text-align:left; padding:10px; background:transparent;}
+.flow-choices .flow-choice.chosen {background:rgba(255,255,255,.085);}
+.flow-choice-icon,.flow-radio {display:grid; place-items:center; color:var(--f-soft);}
+.flow-choice-text {display:grid; gap:3px; overflow-wrap:anywhere;}
+.flow-choice-text b {font-size:13px; color:var(--f-ink); font-weight:600;}
+.flow-choice-text small {color:var(--f-muted); font-size:12px; font-weight:400;}
+.flow-radio {width:16px; height:16px; border:1px solid var(--f-rim); border-radius:50%;}
+.chosen .flow-radio {background:var(--f-soft); color:#20262a; border-color:transparent;}
+.flow-radio svg {width:11px; height:11px; stroke-width:2.5;}
+.flow-error {padding:8px 10px; border-radius:7px; color:#ffc3b0; background:rgba(255,144,106,.08); margin-bottom:9px;}
+
+.flow-providers {display:grid; align-content:start; gap:19px; min-width:0; padding-bottom:24px;}
+.flow-settings-group {display:flex; flex-direction:column; align-items:flex-start; gap:8px; padding:14px; background:rgba(255,255,255,.042); border-radius:11px; min-width:0;}
+.flow-settings-group h2 {margin:0; font-size:13px; font-weight:650; line-height:1.4;}
+.flow-settings-group p,.flow-verify p {margin:0; color:var(--f-muted); font-size:12px; line-height:1.5;}
+.flow-settings-group .flow-choices {align-self:stretch;}
+.flow-mode-control {display:inline-flex; align-items:stretch; background:#ffffff11; padding:2px; border-radius:7px;}
+.flow-mode-control button {min-width:92px; min-height:24px; padding:2px 12px; background:transparent; color:var(--f-muted); border-radius:5px;}
+.flow-mode-control button.chosen {background:#ccd9e3; color:#141920;}
+.flow-pref-line,.flow-pref-actions {display:flex; flex-wrap:wrap; align-items:center; gap:9px;}
+.flow-pref-line :is(b,label) {font-weight:560;}
+.flow-pref-line select {min-height:27px; min-width:137px; max-width:100%; padding:3px 23px 3px 8px;}
+.flow-pref-line span {color:var(--f-soft); overflow-wrap:anywhere;}
+.flow-pref-actions {gap:5px;}
+.flow-providers .flow-check-control {background:transparent; padding:2px 0; color:var(--f-ink); font-size:13px;}
+.flow-checkbox {width:16px; height:16px; display:grid; place-items:center; border-radius:4px; background:#ffffff1b; box-shadow:inset 0 0 0 1px #ffffff12;}
+.flow-check-control[aria-checked=true] .flow-checkbox {background:var(--f-soft); color:#1c252c;}
+.flow-checkbox svg {width:13px; height:13px; stroke-width:2.4;}
+dialog:has(.flow-profile-form) {width:min(510px,calc(100vw - 28px)); max-height:calc(100dvh - 28px); padding:18px; overflow:auto; background:#1a1b1d;}
+dialog:has(.flow-profile-form) .dialoghead {margin:0 0 14px; padding:0;}
+dialog:has(.flow-profile-form) h2 {font-size:17px; font-weight:650;}
+.flow-profile-form {display:grid; gap:14px;}
+.flow-field-group {width:100%; display:grid; gap:10px;}
+.flow-field-group label.field {display:grid; grid-template-columns:minmax(60px,105px) minmax(0,1fr); gap:3px 8px; align-items:center; margin:0; font-size:12px; font-weight:550;}
+.flow-field-group label small {grid-column:2; color:var(--f-muted); font-size:11px; font-weight:400;}
+.flow-field-group :is(select,input) {width:100%; min-width:0; min-height:29px; padding:4px 7px;}
+.flow-profile-form .flow-docs {min-height:24px; padding:2px 5px; background:transparent;}
+.flow-docs svg {width:12px; height:12px;}
+.flow-verify {display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:9px;}
+.flow-history-list {display:grid; gap:4px; max-height:60vh; overflow:auto;}
+.flow-history-list button {display:flex; padding:8px 10px; justify-content:flex-start; text-align:left; background:transparent;}
+.flow-history-list .chosen {background:var(--f-control);}
+.flow-history-list button span {min-width:0; flex:1; text-overflow:ellipsis; white-space:nowrap; overflow:hidden;}
+.flow-history-list small {flex:none; color:var(--f-muted); font-weight:400;}
+
+main.canvas:has(.flow-chat) {display:flex; flex-direction:column; overflow:hidden; padding:0;}
+main:has(.flow-chat) > .workspace-head {display:none;}
+.flow-chat {display:flex; flex:1; flex-direction:column; min-height:0; min-width:0; overflow:hidden;}
+.flow-chat-head {flex:none; min-width:0; display:flex; align-items:center; gap:11px; padding:18px 22px; border-bottom:1px solid var(--f-line);}
+.flow-target-icon {width:42px; height:42px; display:grid; place-items:center; flex:none; color:var(--f-soft); background:rgba(255,255,255,.075); border-radius:11px;}
+.flow-target-icon svg {width:22px; height:22px;}
+.flow-head-copy {flex:1; min-width:0;}
+.flow-head-copy h1 {letter-spacing:normal; margin:0; font-size:20px; font-weight:650; line-height:1.25;}
+.flow-head-copy p {margin:3px 0 0; color:var(--f-muted); font-size:11px; overflow:hidden; white-space:nowrap; text-overflow:ellipsis;}
+.flow-head-tools {display:flex; align-items:center; justify-content:end; gap:6px; max-width:58%;}
+.flow-head-tools button {min-height:27px; white-space:nowrap;}
+.flow-head-tools .flow-history {width:63px; gap:9px; padding:3px 8px;}.flow-history svg:last-child{width:12px}
+.flow-model {min-width:0; display:inline-flex; align-items:center; gap:4px; color:var(--f-soft);}
+.flow-model > svg {width:14px; height:14px;}
+.flow-model select {width:auto; max-width:clamp(96px,19vw,255px); min-width:0; height:27px; padding:3px 6px; font-size:12px; text-overflow:ellipsis;}
+.flow-stream {min-height:0; flex:1; overflow:auto; overscroll-behavior:contain;}
+.flow-stream:focus-visible {outline-offset:-2px;}
+.flow-stream-inner {width:100%; max-width:792px; margin:auto; padding:16px 22px 3px;}
+.flow-stream-inner.no-turns {display:grid; place-items:center; min-height:210px; height:100%; padding:16px;}
+.flow-chat-empty {transform:translateY(14px);display:grid; justify-items:center; text-align:center; gap:11px;}
+.flow-orbit {display:grid; place-items:center; width:58px; height:58px; margin-bottom:6px; border-radius:17px; background:rgba(255,255,255,.065); color:var(--f-soft);}
+.flow-orbit svg {width:29px; height:29px;}
+.flow-chat-empty h2 {margin:0; font-size:23px; font-weight:650; line-height:1.3;}
+.flow-chat-empty p {color:var(--f-muted); margin:0; font-size:13px;}
+.flow-suggestions {display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin-top:8px;}
+.flow-suggestions button {min-height:37px; padding:9px 15px; font-size:13px; border-radius:9px; background:rgba(255,255,255,.065);}
+.flow-suggestions svg,.flow-tool svg {width:15px; height:15px;}
+.flow-turn {display:grid; gap:13px; margin:0 0 23px;}
+.flow-turn-user {justify-self:end; display:grid; gap:4px; max-width:min(85%,650px); min-width:48px; padding:10px 11px; border-radius:13px; background:rgba(255,255,255,.09);}
+.flow-turn-user p,.flow-reply p {white-space:pre-wrap; overflow-wrap:anywhere; margin:0; font-size:13px; line-height:1.6;}
+.flow-turn-user time {justify-self:end; color:var(--f-muted); font-size:10px;}
+.flow-turn-agent {min-width:0; width:min(690px,100%); justify-self:start; padding:13px; border-radius:12px; background:rgba(255,255,255,.038);}
+.flow-answer-head {display:flex; align-items:center; min-width:0; min-height:23px; gap:6px; color:var(--f-muted);}
+.flow-agent-glyph {display:grid; place-items:center; width:16px; height:18px;}
+.flow-agent-glyph svg {width:14px; height:14px;}
+.flow-answer-head b,.flow-answer-head small {overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+.flow-answer-head b,.flow-answer-head small,.flow-kind {font-size:11px;}
+.flow-kind {flex-shrink:0;}
+.flow-chat button.flow-mini {width:24px; height:24px; min-height:0; padding:3px; background:transparent; color:var(--f-muted);}
+.flow-mini svg {width:14px; height:14px;}
+.flow-answer-head .flow-mini,.flow-chat button.flow-continue {margin-left:auto;}
+.flow-chat button.flow-continue {min-height:23px; padding:2px 5px; font-size:11px; background:transparent; white-space:nowrap;}
+.flow-continue + .flow-mini {margin-left:0;}
+.flow-continue svg {width:12px; height:12px;}
+.flow-reply {padding:4px 0 0; overflow-wrap:anywhere;}
+.flow-state-row,.flow-state-row .flow-reply,.flow-sending {display:flex; align-items:center; gap:6px;}
+.flow-reply.pending p,.flow-sending small {color:var(--f-muted);}
+.flow-reply.failed p {color:#ffc3b0;}
+.flow-spinner {width:11px; height:11px; flex:none; border-radius:100%; border:1.5px solid var(--f-rim); border-top-color:var(--f-soft); animation:flow-spin 1s linear infinite;}
+@keyframes flow-spin {to{transform:rotate(360deg);}}
+@media(prefers-reduced-motion:reduce){.flow-spinner{animation:none;}}
+.flow-state-row {flex-wrap:wrap; gap:8px;}
+.flow-state-row .flow-reply {padding:0;}
+.flow-state-row .flow-reply p {font-size:12px;}
+.flow-state-row .failed svg {width:15px; height:15px; color:#ffc3b0;}
+.flow-job-actions {margin:0;}
+.flow-job-actions button {min-height:24px; font-size:11px;}
+.flow-chat button.flow-inline-attachment,.flow-attached {position:relative; display:block; width:105px; height:85px; justify-self:end; overflow:hidden; padding:0; background:#101012; border-radius:8px; border:1px solid var(--f-line);}
+.flow-inline-attachment img,.flow-attached img {display:block; width:100%; height:100%; object-fit:contain;}
+.flow-inline-attachment span,.flow-attached > span {position:absolute; left:3px; bottom:3px; font-size:9px; padding:1px 4px; background:#000b; border-radius:4px; color:#fff;}
+.flow-chat.dragging {outline:2px dashed var(--f-soft); outline-offset:-3px;}
+.flow-chat .flow-latest {position:absolute; right:24px; bottom:100%; margin-bottom:3px; z-index:1; background:#282a2c;}
+.flow-chat .flow-latest[hidden] {display:none;}
+.flow-compose-wrap {position:relative; width:100%; max-width:823px; align-self:center; flex:none; padding:6px 24px 17px;}
+.flow-composer {padding:10px 11px; border:1px solid var(--f-line); border-radius:14px; background:rgba(255,255,255,.055);}
+.flow-composer:focus-within {border-color:var(--f-rim);}
+.flow-composer textarea {width:100%; height:39px; min-height:30px; max-height:19vh; resize:vertical; padding:3px 1px; margin:0 0 4px; border:0; border-radius:0; outline:0; background:transparent; box-shadow:none; line-height:1.5;}
+.flow-chat .flow-composer textarea:focus-visible {outline:0;}
+.flow-composer textarea::placeholder,.flow-image-picker input::placeholder {color:var(--f-faint);}
+.flow-composer-tools,.flow-attach-tools {display:flex; align-items:center; flex-wrap:wrap; gap:4px;}
+.flow-composer-tools {justify-content:space-between;}
+.flow-chat .flow-tool {min-height:27px; padding:2px 5px; background:transparent;}
+.flow-chat .flow-send {min-height:28px; padding:4px 11px;}
+.flow-send svg,.flow-sending button svg {width:14px; height:14px;}
+.flow-attached {width:64px; height:58px; justify-self:start; display:block; margin:0 0 6px;}
+.flow-chat .flow-attached .flow-mini {position:absolute; right:2px; top:2px; width:17px; height:17px; padding:1px; background:#000b; color:white; border-radius:50%;}
+.flow-sending small {max-width:150px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+.flow-image-picker label { display:flex; align-items:center; gap:8px; font-size:12px; color:var(--f-muted); }
+.flow-image-picker input { flex:1; min-width:0; }
+#flow-pick-list { display:grid; grid-template-columns:repeat(auto-fill,minmax(95px,1fr)); gap:7px; max-height:52vh; overflow:auto; margin-top:12px; padding:3px; }
+.flow-image-picker button.flow-pick-card { min-width:0; display:block; overflow:hidden; padding:0; text-align:left; border:1px solid var(--f-line); background:var(--f-panel); }
+.flow-image-picker button.flow-pick-card.chosen { border-color:var(--f-focus); }
+.flow-pick-thumb { display:block; aspect-ratio:1.25; background:var(--f-mat); }
+.flow-pick-thumb img { width:100%; height:100%; object-fit:cover; }
+.flow-pick-card b { display:block; padding:4px 6px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font-size:12px; }
+.flow-picker-empty { grid-column:1/-1; display:grid; justify-items:center; gap:6px; color:var(--f-muted); padding:25px; }
+.flow-reply :is(p,ul,ol,blockquote,h3,pre)+:is(p,ul,ol,blockquote,h3,pre) { margin-top:6px; }
+.flow-reply :is(ul,ol) { margin:0; padding-left:20px; line-height:1.6; }
+.flow-reply h3 { margin:0; font-size:13px; font-weight:650; }
+.flow-reply blockquote { margin:0; padding:0 8px; border-left:2px solid var(--f-rim); color:var(--f-soft); white-space:pre-wrap; }
+.flow-reply code { padding:1px 3px; border-radius:3px; background:var(--f-control); font: .93em ui-monospace,Consolas,monospace; }
+.flow-reply pre { overflow:auto; padding:9px; background:var(--f-mat); border:1px solid var(--f-line); border-radius:5px; }
+.flow-reply pre code { padding:0; background:transparent; }
+.flow-earlier { text-align:center; margin-bottom:14px; }
+.flow-picker-more { grid-column:1/-1; justify-self:center; }
+
+@media(max-width:900px) {
+ .flow-chat-head {gap:8px; padding:14px;}
+ .flow-head-tools {max-width:58%; gap:3px;}
+ .flow-head-tools button {padding:4px 6px;}
+ .flow-model select {max-width:155px;}
+ .flow-stream-inner {padding-inline:15px;}
+ .flow-compose-wrap {padding-inline:15px;}
+}
+@media(max-width:720px) {
+ .flow-chat-head {flex-wrap:wrap;}
+ .flow-head-copy {min-width:130px;}
+ .flow-head-tools {max-width:100%; flex-wrap:wrap;}
+ .flow-head-tools button {font-size:11px;}
+ .flow-chat-empty h2 {font-size:21px;}
+ .flow-turn-user {max-width:94%;}
+}
+@media(max-width:520px) {
+ .flow-welcome {padding:12px;} .flow-setup-window {padding:17px;}
+ .flow-field-group label.field {grid-template-columns:minmax(0,1fr);} .flow-field-group label small {grid-column:1;}
+}
+@media(max-height:610px) {
+ .flow-chat-head {padding-block:9px;} .flow-stream-inner.no-turns {min-height:145px;}
+ .flow-chat-empty {gap:4px;} .flow-orbit {width:42px; height:42px; margin-bottom:1px;} .flow-orbit svg {width:24px; height:24px;}
+ .flow-composer textarea {height:36px;} .flow-compose-wrap {padding-bottom:8px;}
+}
+
+.flow-head-tools{gap:12px}
+.flow-chat-head{padding:18px 22px;height:79px}
+.flow-head-tools button{min-height:24px;padding:3px 10px}
+.flow-model{background:#ffffff0e;padding-left:9px;border-radius:6px}
+.flow-model select{font-size:13px;font-weight:550;background:transparent;color:#ccd9e3;border:none;height:25px;padding:1px 7px;max-width:225px}
+.model-refresh{display:flex;align-items:center;gap:10px;color:#adb2b7;font-size:11px}
+.flow-profile-form #subscription-choices{max-width:100%;padding:4px 8px}
+.flow-chat-empty .flow-orbit{margin-bottom:2px}
+@media(max-width:960px){.flow-head-tools{gap:5px}.flow-head-tools .flow-history{width:33px}.flow-history svg:last-child{display:none}.flow-model select{max-width:160px}}
+
+.flow-field-group label.field[hidden]{display:none}

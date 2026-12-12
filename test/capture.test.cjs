@@ -1,0 +1,42 @@
+'use strict';
+const test=require('node:test'),assert=require('node:assert/strict'),crypto=require('node:crypto');
+const {parse,manifest,safariBookmarks}=require('../app/capture.cjs');
+require('../app/capture-extension/target.js');
+const sample='https://www.xiaohongshu.com/explore/64bb42cc71abc834de9829a7?xsec_token=fixture';
+test('右键小红书与 Pinterest 卡片只取所属详情链接',()=>{
+ const resolve=globalThis.captureTarget.resolve;
+ assert.equal(resolve('https://www.xiaohongshu.com/explore',sample),sample);
+ assert.equal(resolve('https://www.xiaohongshu.com/explore','https://img.xhscdn.com/fixture.jpg'),'');
+ assert.equal(resolve(sample,''),sample);
+ const noToken=sample.split('?')[0], id='64bb42cc71abc834de9829a7';
+ assert.equal(captureTarget.cardLink('xhs',noToken,[noToken,sample],id,noToken),sample);
+ assert.equal(captureTarget.cardLink('xhs',noToken,[sample],'74bb42cc71abc834de9829a7',noToken),'');
+ assert.equal(resolve('https://www.pinterest.com/','https://www.pinterest.com/pin/123456/'),'https://www.pinterest.com/pin/123456/');
+ assert.equal(resolve('https://www.pinterest.com/','https://i.pinimg.com/736x/file.jpg'),'');
+ assert.equal(resolve('https://example.com/post','https://cdn.example.com/video.mp4'),'https://example.com/post');
+});
+test('公开版协议仅接受配对签名或已启用且需确认的 Safari 书签',()=>{
+ const config={enabled:true,key:crypto.randomBytes(32).toString('hex')},time=String(Date.now()),nonce=crypto.randomUUID(),dest='portrait';
+ const sig=crypto.createHmac('sha256',Buffer.from(config.key,'hex')).update([dest,sample,time,nonce].join('\n')).digest('hex');
+ const base='sansan-vault-public://capture?';
+ const request=base+new URLSearchParams({dest,url:sample,time,nonce,sig});
+ assert.deepEqual(parse(request,config),{dest,url:sample,nonce});
+ assert.throws(()=>parse(request.replace('portrait','aesthetic'),config));
+ assert.throws(()=>parse(request.replace('sansan-vault-public','sansan-vault'),config));
+ assert.throws(()=>parse(request,{...config,enabled:false}));
+ assert.throws(()=>parse(request,config,Number(time)+360000));
+ const unsigned=base+new URLSearchParams({dest,url:sample});
+ assert.throws(()=>parse(unsigned,config));
+ assert.equal(parse(unsigned,{...config,safari:true}).unsigned,true);
+ assert.throws(()=>parse(base+new URLSearchParams({dest,url:'file:///private/file'}),{...config,safari:true}));
+ assert.throws(()=>parse(unsigned+'&dest=aesthetic',{...config,safari:true}));
+});
+test('两种浏览器安装清单独立，仅在支持的网站注入卡片定位',()=>{
+ const chrome=manifest('chromium','1.4.2'),firefox=manifest('firefox','1.4.2');
+ assert.deepEqual(chrome.permissions,['contextMenus']);
+ assert.deepEqual(firefox.permissions,['menus']);
+ assert.equal(chrome.background.service_worker,'background.js');
+ assert.ok(firefox.background.scripts.includes('background.js'));
+ assert.ok(chrome.content_scripts[0].matches.every(p=>!p.includes('<all_urls>')&&!p.includes('*://*/*')));
+ assert.ok(safariBookmarks().includes('sansan-vault-public://capture'));
+});

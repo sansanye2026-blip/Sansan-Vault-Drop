@@ -1,4 +1,8 @@
-# Sansan Vault Drop 公开预览版 0.4.0
+# Sansan Vault Drop 0.4.0 · 内测版 1
+
+[下载安装包](https://github.com/sansanye2026-blip/Sansan-Vault-Drop/releases/tag/v0.4.0-beta.1)　·　[返回首页](../README.md)
+
+> 内测期间请先用示例图库试用。升级前，请备份原图库。Windows x64 已完成解包和文件校验，尚未进行 Windows 真机测试。
 
 ## 安装或升级
 
@@ -6,7 +10,7 @@
 
 ## 第一次使用
 
-1. Mac 在「关于本机」里看芯片，Apple M 系列选 Apple Silicon，Intel 选 Intel。打开对应 DMG，把 Sansan Vault Public 拖到 Applications。Windows 10/11 的 x64 电脑运行 Windows Setup，按中文向导完成安装，从开始菜单打开。本版为预览构建，尚未做 Apple 开发者公证或 Windows 发行签名。Mac 上的 Sansan Vault Public 可以与私人版 Sansan Vault 和 Sansan Vault Drop 并存。
+1. Mac 在「关于本机」里看芯片，Apple M 系列选 Apple Silicon，Intel 选 Intel。打开对应 DMG，把 Sansan Vault Public 拖到 Applications。Windows 10/11 的 x64 电脑运行 Windows Setup，按中文向导完成安装，从开始菜单打开。本版为内测构建，尚未做 Apple 开发者公证或 Windows 发行签名。Mac 上的 Sansan Vault Public 可以与私人版 Sansan Vault 和 Sansan Vault Drop 并存。
 2. 首次打开选择「创建新图库」，选一个本机长期保存的位置，或接受默认位置。已有本公开版备份可选「打开已有图库」。同一份图库请一次在一台设备使用。
 3. 选择「本机整理」即可开始。两个库分别是「人像参考库」和「审美积累」。点「导入示例素材」可把四件芝加哥艺术博物馆馆藏示例加入当前库，另一个库有自己的一组，或将自己的图片、视频、PDF、Markdown、TXT 拖入窗口。网页与视频网址用「归档 → 归档链接」保存。
 4. 单击缩略图可以改标题、用途分类、标签和说明。相同文件按内容在同一资料库查重。「多选」可以把多项移到回收站。删除选错了，可在回收站恢复。
@@ -33,7 +37,7 @@
 
 ## 连接自己选择的 AI
 
-打开「设置」，在「分析服务设置」中点「添加连接」，选一个服务，填入该账号实际可用的**视觉模型 ID**。「测试识图并使用」会发一张内置色卡，识别成功才保存连接。可以添加多个连接，按需切换。本机处理无需注册或连接 AI 服务。
+打开「设置」，在「分析服务设置」中点「添加连接」，选一个服务，填入该账号实际可用的**视觉模型 ID**。「测试识图并使用」会发一张内置色卡，识别成功才保存连接。可以添加多个连接，按需切换。在本机整理模式下无需注册，不需要模型服务。
 
 | 接入方式 | 用户要准备什么 |
 | --- | --- |
